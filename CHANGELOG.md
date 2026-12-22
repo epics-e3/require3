@@ -123,12 +123,12 @@ entries are a compilation of the entries from all of this versions.
 * Add NTTable PV for module and version information as `LoadedModules`
 * Arguments have been added to `iocsh.bash` to enable user to pass any debugger options to GDB and Valgrind.
 * Autocompletion for `iocsh.bash` has been added
-* Require will automatically build `.template` and `.substitutions` files into the common build directory instead of into the source Db path
 * Add option to allow override of automatic addition of `iocInit` to generated startup script
 
 ### Changed
 
 * Block module loading after iocInit has been invoked.
+* Require will automatically build `.template` and `.substitutions` files into the common build directory instead of into the source Db path
 * Rewrite `iocsh` converting it from being a shell script to a python (3.6) script
   * Change the IOC shell to use both stdout and stderr (previously only stdout)
   * Change default prompt
