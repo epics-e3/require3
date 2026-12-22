@@ -90,7 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.1.1.post1]
 
-### Fixed
+### Added
 
 * Add `MODULE_CONFIG` variable to include module-specific config file
 
