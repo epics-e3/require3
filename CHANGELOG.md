@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+* Change license from GPLv3 (with an EPICS module loading exception) to LGPLv3, to match PSI's require.
+
 ### Fixed
 
 * Fix support for macOS by building real dylibs instead of bundles
