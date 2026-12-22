@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * Change license from GPLv3 (with an EPICS module loading exception) to LGPLv3, to match PSI's require.
+* Rename the require library to `require3`: it is now built as `librequire3` with `require3.dbd`,
+  and a custom require location is read from `require3_DIR` instead of `require_DIR`.
 
 ### Fixed
 
