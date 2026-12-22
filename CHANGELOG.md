@@ -12,13 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Rename the require library to `require3`: it is now built as `librequire3` with `require3.dbd`,
   and a custom require location is read from `require3_DIR` instead of `require_DIR`.
 
-### Fixed
-
-* Fix support for macOS by building real dylibs instead of bundles
-
 ### Removed
 
 * Remove legacy reference to EPICS version (`$EPICSVERSION`)
+
+### Fixed
+
+* Fix support for macOS by building real dylibs instead of bundles
 
 ## [6.0.0]
 
