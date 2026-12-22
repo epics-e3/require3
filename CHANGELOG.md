@@ -200,16 +200,16 @@ entries are a compilation of the entries from all of this versions.
   all header files into a single module/version/includes directory.
 * A module developer can now install dbd files separate from the module dbd file by using `DBD_INSTALLS += file.dbd`.
 
+### Removed
+
+* Removed all EPICS 3.\* and VxWorks code, as these are not to be supported at ESS.
+
 ### Fixed
 
 * Ensures that lowercase module names are enforced consistently
 * Vendor libraries are only installed at install time, not at build time
 * Vendor libraries are uninstalled when `make uninstall` is run
 * `iocsh.bash` now supports multiple directories being specified with the -l (local) flag as a source of loading modules
-
-### Removed
-
-* Removed all EPICS 3.\* and VxWorks code, as these are not to be supported at ESS.
 
 ## [3.2.0]
 
