@@ -6,13 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### Fixed
+### Changed
 
-* Fix support for macOS by building real dylibs instead of bundles
+* Change license from GPLv3 (with an EPICS module loading exception) to LGPLv3, to match PSI's require.
+* Rename the require library to `require3`: it is now built as `librequire3` with `require3.dbd`,
+  and a custom require location is read from `require3_DIR` instead of `require_DIR`.
 
 ### Removed
 
 * Remove legacy reference to EPICS version (`$EPICSVERSION`)
+
+### Fixed
+
+* Fix support for macOS by building real dylibs instead of bundles
 
 ## [6.0.0]
 
@@ -84,7 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.1.1.post1]
 
-### Fixed
+### Added
 
 * Add `MODULE_CONFIG` variable to include module-specific config file
 
@@ -117,12 +123,12 @@ entries are a compilation of the entries from all of this versions.
 * Add NTTable PV for module and version information as `LoadedModules`
 * Arguments have been added to `iocsh.bash` to enable user to pass any debugger options to GDB and Valgrind.
 * Autocompletion for `iocsh.bash` has been added
-* Require will automatically build `.template` and `.substitutions` files into the common build directory instead of into the source Db path
 * Add option to allow override of automatic addition of `iocInit` to generated startup script
 
 ### Changed
 
 * Block module loading after iocInit has been invoked.
+* Require will automatically build `.template` and `.substitutions` files into the common build directory instead of into the source Db path
 * Rewrite `iocsh` converting it from being a shell script to a python (3.6) script
   * Change the IOC shell to use both stdout and stderr (previously only stdout)
   * Change default prompt
@@ -194,16 +200,16 @@ entries are a compilation of the entries from all of this versions.
   all header files into a single module/version/includes directory.
 * A module developer can now install dbd files separate from the module dbd file by using `DBD_INSTALLS += file.dbd`.
 
+### Removed
+
+* Removed all EPICS 3.\* and VxWorks code, as these are not to be supported at ESS.
+
 ### Fixed
 
 * Ensures that lowercase module names are enforced consistently
 * Vendor libraries are only installed at install time, not at build time
 * Vendor libraries are uninstalled when `make uninstall` is run
 * `iocsh.bash` now supports multiple directories being specified with the -l (local) flag as a source of loading modules
-
-### Removed
-
-* Removed all EPICS 3.\* and VxWorks code, as these are not to be supported at ESS.
 
 ## [3.2.0]
 
