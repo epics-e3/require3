@@ -2,87 +2,37 @@
 /*
  * Based on original work (runScript.c) by Dirk Zimoch, Paul Scherrer Institute
  * Modified by European Spallation Source ERIC
+ *
+ * Backward compatible alias for the afterIocRunning command, which is part of
+ * EPICS base since 7.0.10.
  */
 
-#include <dbAccess.h>
 #include <epicsExport.h>
-#include <epicsStdio.h>
-#include <epicsString.h>
+#include <epicsVersion.h>
 #include <errlog.h>
-#include <errno.h>
-#include <initHooks.h>
 #include <iocsh.h>
-#include <stdlib.h>
-#include <string.h>
 
-struct cmditem {
-  struct cmditem *next;
-  char *cmd;
-};
-
-struct cmditem *cmdlist, **cmdlast = &cmdlist;
-
-void afterInitHook(initHookState state) {
-  if (state != initHookAfterIocRunning)
-    return;
-
-  struct cmditem *item = cmdlist;
-  struct cmditem *next = NULL;
-  while (item) {
-    printf("%s\n", item->cmd);
-    if (iocshCmd(item->cmd)) {
-      errlogPrintf("afterInit: Command '%s' failed to run\n", item->cmd);
-    };
-    next = item->next;
-    free(item->cmd);
-    free(item);
-    item = next;
-  }
-}
-
-static struct cmditem *newItem(char *cmd) {
-  struct cmditem *item;
-  item = malloc(sizeof(struct cmditem));
-  if (item == NULL) {
-    return NULL;
-  }
-  item->cmd = epicsStrDup(cmd);
-  item->next = NULL;
-
-  *cmdlast = item;
-  cmdlast = &item->next;
-  return item;
-}
+#if EPICS_VERSION_INT < VERSION_INT(7, 0, 10, 0)
+#error "afterInit requires EPICS base 7.0.10 or later (or WITH_AFTERINIT=NO)"
+#endif
 
 static const iocshFuncDef afterInitDef = {
     "afterInit", 1,
     (const iocshArg *[]){
-        &(iocshArg){"commandline", iocshArgString},
-    }};
+        &(iocshArg){"command (before iocInit)", iocshArgString},
+    },
+    "Alias for afterIocRunning, kept for backward compatibility.\n"};
 
 static void afterInitFunc(const iocshArgBuf *args) {
-  static int first_time = 1;
-  char *cmd;
+  /* Call the function directly instead of using iocshCmd(), which would parse
+   * the command line (quotes, escapes and macros) a second time. */
+  const iocshCmdDef *cmd = iocshFindCommand("afterIocRunning");
 
-  if (first_time) {
-    first_time = 0;
-    initHookRegister(afterInitHook);
-  }
-  if (interruptAccept) {
-    errlogPrintf("afterInit can only be used before iocInit\n");
+  if (!cmd) {
+    errlogPrintf("afterInit: afterIocRunning command not found\n");
     return;
   }
-
-  cmd = args[0].sval;
-  if (!cmd || !cmd[0]) {
-    errlogPrintf("Usage: afterInit \"command\"\n");
-    return;
-  }
-  struct cmditem *item = newItem(cmd);
-
-  if (!item)
-    errlogPrintf("afterInit: error adding command %s; %s\n", cmd,
-                 strerror(errno));
+  cmd->func(args);
 }
 
 static void afterInitRegister(void) {
