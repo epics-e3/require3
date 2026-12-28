@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+* `afterInit` is now an alias for the `afterIocRunning` command from EPICS base.
+  This requires EPICS base 7.0.10 or later, unless built with `WITH_AFTERINIT=NO`.
+
 ### Fixed
 
 * Fix support for macOS by building real dylibs instead of bundles
